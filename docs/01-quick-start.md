@@ -37,15 +37,16 @@ bun run build
 1. Open `chrome://extensions/` (or `brave://extensions/` / `edge://extensions/`)
 2. Enable **Developer mode** (toggle in top-right)
 3. Click **Load unpacked**
-4. Select the `opengrammar/extension/dist` folder
+4. Select the `opengrammar/extension/dist/chrome` folder
 5. ✅ Extension loaded! You'll see the OpenGrammar icon
 
 #### Firefox
-1. Open `about:debugging#/runtime/this-firefox`
-2. Click **Load Temporary Add-on**
-3. Navigate to `opengrammar/extension/dist`
-4. Select `manifest.json`
-5. ✅ Extension loaded!
+1. Build for Firefox with `bun run build:firefox`
+2. Open `about:debugging#/runtime/this-firefox`
+3. Click **Load Temporary Add-on**
+4. Navigate to `opengrammar/extension/dist/firefox`
+5. Select `manifest.json`
+6. ✅ Extension loaded!
 
 ### Step 4: Configure
 

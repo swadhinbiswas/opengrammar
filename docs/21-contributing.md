@@ -188,7 +188,7 @@ bun x tsc --noEmit
    - Open `chrome://extensions/`
    - Enable Developer Mode
    - Click "Load unpacked"
-   - Select `extension/dist` folder
+   - Select `extension/dist/chrome` folder
 
 3. **Test Features**
    - Type in text boxes

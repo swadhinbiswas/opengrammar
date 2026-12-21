@@ -82,7 +82,7 @@ docker run -d -p 8787:8787 --name opengrammar swdhinbiswas/opengrammar-backend:l
 <details>
 <summary><b>🧩 3. Browser Extension (For End Users)</b></summary>
 
-1. Download the latest release from the `opengrammar/extension/dist` build.
+1. Download the latest release from the `opengrammar/extension/dist/chrome` build.
 2. Open Chrome/Brave/Edge and navigate to `chrome://extensions/`.
 3. Enable **Developer Mode**.
 4. Click **Load unpacked** and select the extension folder.

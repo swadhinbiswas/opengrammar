@@ -33,14 +33,14 @@ bun install
 bun run build
 ```
 
-This creates a `dist/` folder with the built extension.
+This creates a `dist/chrome` folder with the built extension.
 
 #### Step 2: Load in Chrome
 1. Open Chrome
 2. Navigate to `chrome://extensions/`
 3. Enable **Developer mode** (toggle in top-right corner)
 4. Click **Load unpacked**
-5. Select the `opengrammar/extension/dist` folder
+5. Select the `opengrammar/extension/dist/chrome` folder
 6. Click **Select**
 
 ✅ **Extension loaded!** You'll see the OpenGrammar icon in your toolbar.
@@ -67,7 +67,7 @@ bun run build
 2. Navigate to `brave://extensions/`
 3. Enable **Developer mode** (top-right)
 4. Click **Load unpacked**
-5. Select `opengrammar/extension/dist` folder
+5. Select `opengrammar/extension/dist/chrome` folder
 6. Click **Select**
 
 ✅ **Extension loaded!**
@@ -93,7 +93,7 @@ bun run build
 2. Navigate to `edge://extensions/`
 3. Enable **Developer mode** (left sidebar)
 4. Click **Load unpacked**
-5. Select `opengrammar/extension/dist` folder
+5. Select `opengrammar/extension/dist/chrome` folder
 6. Click **Select Folder**
 
 ✅ **Extension loaded!**
@@ -112,14 +112,14 @@ bun run build
 ```bash
 cd opengrammar/opengrammar/extension
 bun install
-bun run build
+bun run build:firefox
 ```
 
 #### Step 2: Load in Firefox
 1. Open Firefox
 2. Navigate to `about:debugging#/runtime/this-firefox`
 3. Click **Load Temporary Add-on**
-4. Navigate to `opengrammar/extension/dist`
+4. Navigate to `opengrammar/extension/dist/firefox`
 5. Select `manifest.json`
 6. Click **Open**
 
@@ -144,7 +144,7 @@ bun run build
 #### Step 3: Load OpenGrammar
 1. Navigate to `chrome://extensions/`
 2. Enable Developer mode
-3. Load unpacked → `opengrammar/extension/dist`
+3. Load unpacked → `opengrammar/extension/dist/chrome`
 
 ---
 
@@ -155,7 +155,7 @@ bun run build
 2. Navigate to `vivaldi://extensions/`
 3. Enable **Developer mode**
 4. Click **Load unpacked**
-5. Select `opengrammar/extension/dist`
+5. Select `opengrammar/extension/dist/chrome`
 
 ---
 
