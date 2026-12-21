@@ -5,6 +5,11 @@
   "description": "Your privacy-first, open-source writing assistant. Check grammar, spelling, and style everywhere on the web.",
   "permissions": ["storage", "activeTab", "scripting", "contextMenus"],
   "host_permissions": ["<all_urls>"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "opengrammar@swadhinbiswas.github.io"
+    }
+  },
   "background": {
     "service_worker": "src/background/index.ts",
     "type": "module"

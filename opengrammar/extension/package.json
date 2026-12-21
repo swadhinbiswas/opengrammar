@@ -4,9 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "dev": "extension dev",
+    "dev:firefox": "extension dev --browser=firefox",
+    "dev:edge": "extension dev --browser=edge",
+    "build": "tsc --noEmit && extension build --browser=chrome --zip",
+    "build:firefox": "tsc --noEmit && extension build --browser=firefox --zip",
+    "build:edge": "tsc --noEmit && extension build --browser=edge --zip"
   },
   "dependencies": {
     "react": "^18.2.0",
@@ -14,12 +17,10 @@
     "lucide-react": "^0.358.0"
   },
   "devDependencies": {
-    "@crxjs/vite-plugin": "^2.0.0-beta.23",
     "@types/chrome": "^0.0.263",
     "@types/react": "^18.2.66",
     "@types/react-dom": "^18.2.22",
-    "@vitejs/plugin-react": "^4.2.1",
-    "typescript": "^5.2.2",
-    "vite": "^5.2.0"
+    "extension": "^4.5.0",
+    "typescript": "^5.2.2"
   }
 }
