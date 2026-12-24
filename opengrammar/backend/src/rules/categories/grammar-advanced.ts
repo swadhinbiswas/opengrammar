@@ -190,7 +190,9 @@ export const advancedGrammarRules: Rule[] = [
     suggestion: '',
     check: (text: string): Issue[] => {
       const issues: Issue[] = [];
-      const vowelExceptions = new Set(['uni', 'use', 'usu', 'eur', 'one', 'once']);
+      const vowelExceptions = new Set([
+        'uni', 'use', 'usu', 'uga', 'ukr', 'uku', 'ura', 'ubiq', 'ute', 'uti', 'eur', 'one', 'once',
+      ]);
       const aRegex = /\ba\s+(\w+)\b/gi;
       let match: RegExpExecArray | null;
       while ((match = aRegex.exec(text)) !== null) {

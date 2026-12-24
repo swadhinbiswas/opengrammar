@@ -699,6 +699,7 @@ describe('a/an before abbreviations', () => {
     'Use an SQL query or a SQL query.',
     'Read an FAQ and a FAQ.',
     'Two of them are an F1 car and an n-gram model.',
+    'It has a Ukrainian keyboard, a uranium core and a utility menu.',
   ])('accepts "%s"', (text) => {
     expect(articleIssues(text)).toEqual([]);
   });
