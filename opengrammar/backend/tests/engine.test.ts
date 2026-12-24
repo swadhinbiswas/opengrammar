@@ -682,3 +682,89 @@ describe('Manual Rule Filtering (disabledModules)', () => {
     expect(issues.some((i) => i.original.toLowerCase() === 'gonna')).toBe(true);
   });
 });
+
+describe('a/an before abbreviations', () => {
+  const articleIssues = (text: string) =>
+    RuleBasedAnalyzer.analyze(text)
+      .filter((i) => /^an? \S+$/i.test(i.original))
+      .map((i) => `${i.original} -> ${i.suggestion}`);
+
+  test.each([
+    'It was an X-ray, an SMS and an NGO.',
+    'She has an MBA and an HR role at an NHS trust.',
+    'He is an FBI agent with an M.B.A. degree.',
+    'We saw a NASA probe, a UNICEF van and a LAN cable.',
+    'Insert a SIM card and a USB stick in a UK laptop.',
+    'Make a U-turn at a UFO museum.',
+    'Use an SQL query or a SQL query.',
+    'Read an FAQ and a FAQ.',
+    'Two of them are an F1 car and an n-gram model.',
+    'It is an f, not an x or an r.',
+    'Set a x to zero and call it a f here.',
+    'It has a Ukrainian keyboard, a uranium core and a utility menu.',
+  ])('accepts "%s"', (text) => {
+    expect(articleIssues(text)).toEqual([]);
+  });
+
+  test.each([
+    ['I sent a SMS.', 'a SMS -> an SMS'],
+    ['She joined a NGO.', 'a NGO -> an NGO'],
+    ['It was a X-ray.', 'a X -> an X'],
+    ['It was an U-turn.', 'an U -> a U'],
+    ['They built an NASA probe.', 'an NASA -> a NASA'],
+    ['Insert an SIM card.', 'an SIM -> a SIM'],
+    ['They met an UN envoy.', 'an UN -> a UN'],
+    ['We need an BBC pass.', 'an BBC -> a BBC'],
+    ['It is a apple.', 'a apple -> an apple'],
+    ['It is an banana.', 'an banana -> a banana'],
+    ['It is an an banana.', 'an banana -> a banana'],
+  ])('corrects "%s"', (text, expected) => {
+    expect(articleIssues(text)).toContain(expected);
+  });
+});
+
+describe('a capital A used as a label', () => {
+  const articleIssues = (text: string) =>
+    RuleBasedAnalyzer.analyze(text)
+      .filter((i) => /^an? \S+$/i.test(i.original))
+      .map((i) => i.original);
+
+  test.each([
+    'See the Appendix A HTML reference.',
+    'Appendix A HTML reference',
+    'Plan A is ready.',
+    'Take vitamin A and C.',
+    'These are grade A eggs.',
+    'He had hepatitis A infection.',
+    'Read Appendix A X-ray results.',
+    'APPENDIX A HTML REFERENCE',
+  ])('leaves "%s" alone', (text) => {
+    expect(articleIssues(text)).toEqual([]);
+  });
+
+  test.each([
+    ['A SMS arrived.', 'A SMS'],
+    ['Done. A X-ray followed.', 'A X'],
+    ['## A NGO guide', 'A NGO'],
+    ['- A apple', 'A apple'],
+    ['It is a HTML document.', 'a HTML'],
+    ['Build A Apple Pie', 'A Apple'],
+    ['THIS IS A APPLE.', 'A APPLE'],
+  ])('still corrects "%s"', (text, original) => {
+    expect(articleIssues(text)).toContain(original);
+  });
+});
+
+describe('a/an suggestions keep the capital', () => {
+  test.each([
+    ['A MRI scan is needed.', 'An MRI'],
+    ['An UN envoy arrived.', 'A UN'],
+    ['A apple a day.', 'An apple'],
+    ['An banana.', 'A banana'],
+    ['A hour ago.', 'An hour'],
+    ['An hotel.', 'A hotel'],
+    ['An user.', 'A user'],
+  ])('corrects "%s" with "%s"', (text, suggestion) => {
+    expect(RuleBasedAnalyzer.analyze(text).map((i) => i.suggestion)).toContain(suggestion);
+  });
+});
