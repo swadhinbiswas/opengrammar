@@ -21,6 +21,9 @@ function abbreviationArticle(word: string, nextChar: string): 'a' | 'an' | 'eith
   // A single letter (X-ray, U-turn, the M of M.B.A.) or a letter and a number (F1)
   if (/^([A-Z]|[A-Z]\d\w*)$/.test(word) || (word.length === 1 && nextChar === '-')) return letterName;
 
+  // "an f", "an x": said by name, but a bare small letter is often code or maths, so don't flag either way
+  if (/^[fhlmnrsx]$/.test(word)) return 'either';
+
   const key = word.replace(/(?<=[A-Z])e?s$/, ''); // NGOs, SMSes
   if (INITIALISMS.has(key)) return letterName;
   if (ACRONYMS.has(key)) return 'a';
