@@ -752,3 +752,17 @@ describe('a capital A used as a label', () => {
     expect(articleIssues(text)).toContain(original);
   });
 });
+
+describe('a/an suggestions keep the capital', () => {
+  test.each([
+    ['A MRI scan is needed.', 'An MRI'],
+    ['An UN envoy arrived.', 'A UN'],
+    ['A apple a day.', 'An apple'],
+    ['An banana.', 'A banana'],
+    ['A hour ago.', 'An hour'],
+    ['An hotel.', 'A hotel'],
+    ['An user.', 'A user'],
+  ])('corrects "%s" with "%s"', (text, suggestion) => {
+    expect(RuleBasedAnalyzer.analyze(text).map((i) => i.suggestion)).toContain(suggestion);
+  });
+});

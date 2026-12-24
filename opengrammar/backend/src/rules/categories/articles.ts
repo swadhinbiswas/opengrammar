@@ -14,21 +14,21 @@ export const articleRules: Rule[] = [
     category: 'grammar',
     // a before words starting with vowel SOUNDS (silent h)
     pattern: /\ba\s+(honest|hour|heir|honor|honour|honorable|honourable|hourly|honesty|herb(\s|$))/i,
-    suggestion: (m) => `an ${m[1]}`,
+    suggestion: (m) => `${m[0][0]}n ${m[1]}`,
     reason: 'Use "an" before words with a vowel sound, including silent "h": "an honest person".',
   }),
   createRegexRule({
     id: 'ART_an_consonant',
     category: 'grammar',
     pattern: /\ban\s+(hero|historic|historical|hotel|hospital|holiday|horror|horrible|hundred|huge|human|habit|hat|head|heart|help|hill|home|hope|house|hustle|hand|horse|hard|heavy|high|happy|hot|hole|hire)\b/i,
-    suggestion: (m) => `a ${m[1]}`,
+    suggestion: (m) => `${m[0][0]} ${m[1]}`,
     reason: 'Use "a" before words with a consonant sound (including aspirated "h"): "a hero", "a hotel".',
   }),
   createRegexRule({
     id: 'ART_an_unique',
     category: 'grammar',
     pattern: /\ban\s+(unique|user|union|uniform|united|unit|university|universe|usage|usual|utility|euro|European|euphemism|eulogy|ewe|one-)\b/i,
-    suggestion: (m) => `a ${m[1]}`,
+    suggestion: (m) => `${m[0][0]} ${m[1]}`,
     reason: 'Use "a" before words starting with a "y" or "w" sound: "a unique", "a user".',
   }),
 

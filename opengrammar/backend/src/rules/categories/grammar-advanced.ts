@@ -212,7 +212,7 @@ export const advancedGrammarRules: Rule[] = [
             id: `article-a-${match.index}`,
             type: 'grammar',
             original: match[0],
-            suggestion: `an ${match[1]}`,
+            suggestion: `${match[0][0]}n ${match[1]}`, // keeps "A" capital
             reason: 'Use "an" before words that begin with a vowel sound.',
             offset: match.index,
             length: match[0].length,
@@ -235,7 +235,7 @@ export const advancedGrammarRules: Rule[] = [
             id: `article-an-${match.index}`,
             type: 'grammar',
             original: match[0],
-            suggestion: `a ${match[1]}`,
+            suggestion: `${match[0][0]} ${match[1]}`,
             reason: 'Use "a" before words that begin with a consonant sound.',
             offset: match.index,
             length: match[0].length,
