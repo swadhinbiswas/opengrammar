@@ -1,6 +1,34 @@
 import type { Issue } from '../../shared-types.js';
 import { createRegexRule, type Rule } from '../types.js';
 
+// Said letter by letter: the article follows the name of the first letter ("an SMS", "a UK")
+const INITIALISMS = new Set(
+  'ATM FBI HR HTML HTTP LLM MBA MP MRI NBA NFL NFT NGO NHS NLP RSS SDK SEO SMS SSD SSH SUV UFO UI UK UN UPS US USB UUID UV UX XML mRNA'.split(' '),
+);
+// Said as words that start with a consonant sound ("a NASA", "a UNICEF")
+const ACRONYMS = new Set(
+  'FEMA FIFA HIPAA LAN LASIK MIDI MOOC NAFTA NASA NASDAQ NATO RADAR RAID RAM REST ROM SCADA SCUBA SIM SOAP SONAR SWOT UEFA UNESCO UNICEF'.split(' '),
+);
+// Letters whose name starts with a vowel sound: "an F", "an X"
+const VOWEL_LETTER_NAME = /^[AEFHILMNORSX]/i;
+
+/**
+ * The article for an abbreviation: 'either' when it can be read both ways or is
+ * not known, undefined when the ordinary spelling rule applies.
+ */
+function abbreviationArticle(word: string, nextChar: string): 'a' | 'an' | 'either' | undefined {
+  const letterName = VOWEL_LETTER_NAME.test(word) ? 'an' : 'a';
+  // A single letter (X-ray, U-turn, the M of M.B.A.) or a letter and a number (F1)
+  if (/^([A-Z]|[A-Z]\d\w*)$/.test(word) || (word.length === 1 && nextChar === '-')) return letterName;
+
+  const key = word.replace(/(?<=[A-Z])e?s$/, ''); // NGOs, SMSes
+  if (INITIALISMS.has(key)) return letterName;
+  if (ACRONYMS.has(key)) return 'a';
+  // Unknown capitals: A, E, I and O read the same either way; the others may not
+  if (!/^[A-Z]{2}/.test(word) || /^[AEIO]/.test(word)) return undefined;
+  return /^[FHLMNRSUX]/.test(word) ? 'either' : 'a';
+}
+
 export const advancedGrammarRules: Rule[] = [
   // Spacing Errors
   createRegexRule({
@@ -163,12 +191,16 @@ export const advancedGrammarRules: Rule[] = [
     check: (text: string): Issue[] => {
       const issues: Issue[] = [];
       const vowelExceptions = new Set(['uni', 'use', 'usu', 'eur', 'one', 'once']);
-      const aBeforeVowelRegex = /\ba\s+([aeiou]\w*)\b/gi;
+      const aRegex = /\ba\s+(\w+)\b/gi;
       let match: RegExpExecArray | null;
-      while ((match = aBeforeVowelRegex.exec(text)) !== null) {
+      while ((match = aRegex.exec(text)) !== null) {
+        aRegex.lastIndex = match.index + 1; // the next word can be an article too
         const nextWord = (match[1] || '').toLowerCase();
-        const isException = Array.from(vowelExceptions).some((ex) => nextWord.startsWith(ex));
-        if (!isException) {
+        const article = abbreviationArticle(match[1]!, text.charAt(match.index + match[0].length));
+        const needsAn = article
+          ? article === 'an'
+          : /^[aeiou]/.test(nextWord) && !Array.from(vowelExceptions).some((ex) => nextWord.startsWith(ex));
+        if (needsAn) {
           issues.push({
             id: `article-a-${match.index}`,
             type: 'grammar',
@@ -182,11 +214,16 @@ export const advancedGrammarRules: Rule[] = [
       }
 
       const consonantExceptions = new Set(['hour', 'honest', 'honor', 'honour', 'heir', 'herb']);
-      const anBeforeConsonantRegex = /\ban\s+([bcdfghjklmnpqrstvwxyz]\w*)\b/gi;
-      while ((match = anBeforeConsonantRegex.exec(text)) !== null) {
+      const anRegex = /\ban\s+(\w+)\b/gi;
+      while ((match = anRegex.exec(text)) !== null) {
+        anRegex.lastIndex = match.index + 1; // the next word can be an article too
         const nextWord = (match[1] || '').toLowerCase();
-        const isException = Array.from(consonantExceptions).some((ex) => nextWord.startsWith(ex));
-        if (!isException) {
+        const article = abbreviationArticle(match[1]!, text.charAt(match.index + match[0].length));
+        const needsA = article
+          ? article === 'a'
+          : /^[b-df-hj-np-tv-z]/.test(nextWord) &&
+            !Array.from(consonantExceptions).some((ex) => nextWord.startsWith(ex));
+        if (needsA) {
           issues.push({
             id: `article-an-${match.index}`,
             type: 'grammar',
