@@ -29,6 +29,11 @@ function abbreviationArticle(word: string, nextChar: string): 'a' | 'an' | 'eith
   return /^[FHLMNRSUX]/.test(word) ? 'either' : 'a';
 }
 
+/** "Appendix A", "vitamin A": a capital A inside a sentence is a label unless a capitalised vowel word follows. */
+function isLabelA(text: string, index: number, word: string): boolean {
+  return text[index] === 'A' && !/^[AEIOU]/.test(word) && !/(^|[.!?:\n])[\s"'“‘([*#>•|_-]*$/.test(text.slice(0, index));
+}
+
 export const advancedGrammarRules: Rule[] = [
   // Spacing Errors
   createRegexRule({
@@ -202,7 +207,7 @@ export const advancedGrammarRules: Rule[] = [
         const needsAn = article
           ? article === 'an'
           : /^[aeiou]/.test(nextWord) && !Array.from(vowelExceptions).some((ex) => nextWord.startsWith(ex));
-        if (needsAn) {
+        if (needsAn && !isLabelA(text, match.index, match[1]!)) {
           issues.push({
             id: `article-a-${match.index}`,
             type: 'grammar',

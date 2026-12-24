@@ -720,3 +720,35 @@ describe('a/an before abbreviations', () => {
     expect(articleIssues(text)).toContain(expected);
   });
 });
+
+describe('a capital A used as a label', () => {
+  const articleIssues = (text: string) =>
+    RuleBasedAnalyzer.analyze(text)
+      .filter((i) => /^an? \S+$/i.test(i.original))
+      .map((i) => i.original);
+
+  test.each([
+    'See the Appendix A HTML reference.',
+    'Appendix A HTML reference',
+    'Plan A is ready.',
+    'Take vitamin A and C.',
+    'These are grade A eggs.',
+    'He had hepatitis A infection.',
+    'Read Appendix A X-ray results.',
+    'APPENDIX A HTML REFERENCE',
+  ])('leaves "%s" alone', (text) => {
+    expect(articleIssues(text)).toEqual([]);
+  });
+
+  test.each([
+    ['A SMS arrived.', 'A SMS'],
+    ['Done. A X-ray followed.', 'A X'],
+    ['## A NGO guide', 'A NGO'],
+    ['- A apple', 'A apple'],
+    ['It is a HTML document.', 'a HTML'],
+    ['Build A Apple Pie', 'A Apple'],
+    ['THIS IS A APPLE.', 'A APPLE'],
+  ])('still corrects "%s"', (text, original) => {
+    expect(articleIssues(text)).toContain(original);
+  });
+});
